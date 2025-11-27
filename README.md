@@ -70,9 +70,6 @@ train-little-ideas/
 │   ├── __init__.py
 │   ├── data_processing.py # Processamento do dataset
 │   └── trainer_wrapper.py # Wrapper do treinamento
-├── dataset/
-│   ├── dataset_little_ideas.jsonl      # Dataset principal
-│   └── dataset_little_ideas_backup.jsonl
 ├── utils/
 │   └── generate_dataset.py # Geração automática do dataset
 ```
@@ -109,7 +106,6 @@ O modelo treinado será salvo na pasta `models/`.
 ```sh
 python utils/generate_dataset.py
 ```
-
 
 <p align="center">
   Desenvolvido com 💜 por Felipe Kravec Zanatta
