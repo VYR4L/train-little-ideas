@@ -110,11 +110,6 @@ O modelo treinado será salvo na pasta `models/`.
 python utils/generate_dataset.py
 ```
 
-## 📝 Licença
-
-MIT
-
----
 
 <p align="center">
   Desenvolvido com 💜 por Felipe Kravec Zanatta
