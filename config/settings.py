@@ -53,9 +53,9 @@ def get_dataset_path(filename: str) -> Path:
 @dataclass
 class TrainingConfig:
     dataset_path: str = get_dataset_path("dataset_little_ideas.jsonl").as_posix()
-    output_dir: str = ROOT_DIR / "models"
+    output_dir: str = (ROOT_DIR / "models").as_posix()
     model_name: str = "unsloth/llama-3-8b-Instruct-bnb-4bit"
-    max_seq_lenght: int = 1024  # Maximum sequence length - adjust based on your dataset and GPU VRAM
+    max_seq_length: int = 1024  # Maximum sequence length - adjust based on your dataset and GPU VRAM
     
     rank: int = 8  # Low-Rank Adaptation rank
     lora_alpha: int = 16  # Scaling factor for LoRA
@@ -64,10 +64,25 @@ class TrainingConfig:
     batch_size: int = 1  # Batch size per GPU
     grad_accumulation_steps: int = 4  # Simulated batch size 4
     learning_rate: float = 2e-4
-    max_steps: int = 60
-    logging_steps: int = 1
+    max_steps: int = 300  # Increased for early stopping to work
+    logging_steps: int = 10
     
     fp16: bool = True  # Use FP16 precision - Supported on most GPUs
     bf16: bool = False  # Use BF16 precision - Not supported on some GPUs
     optimizer: str = "adamw_8bit"  # Quantized optimizer - vram efficient
     seed: int = 3407  # Random seed for reproducibility
+    
+    # Checkpoint configuration
+    save_strategy: str = "steps"  # Save checkpoints at every save_steps
+    save_steps: int = 50  # Save a checkpoint every N steps
+    save_total_limit: int = 2  # Keep only the last N checkpoints
+    resume_from_checkpoint: bool = True  # Resume from last checkpoint if available
+    
+    # Early stopping configuration
+    early_stopping_patience: int = 3  # Stop if no improvement after N evaluations
+    early_stopping_threshold: float = 0.001  # Minimum change to qualify as improvement
+    load_best_model_at_end: bool = True  # Load the best model when finished training
+    metric_for_best_model: str = "eval_loss"  # Metric to monitor for early stopping
+    greater_is_better: bool = False  # Lower eval_loss is better
+    evaluation_strategy: str = "steps"  # Evaluate at every eval_steps
+    eval_steps: int = 50  # Evaluate every N steps (should match save_steps)

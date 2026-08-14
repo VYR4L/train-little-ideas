@@ -25,8 +25,12 @@ class DataProcessor:
         
         return {"text": texts}
     
-    def get_processed_dataset(self, file_path: str):
+    def get_processed_dataset(self, file_path: str, test_size: float = 0.1, seed: int = 3407):
+        """Carrega e processa o dataset, dividindo em train e eval."""
         dataset = load_dataset("json", data_files=file_path, split="train")
-        dataset.map(self._formatting_function,batched=True)
-
-        return dataset
+        dataset = dataset.map(self._formatting_function, batched=True)
+        
+        # Divide em train e eval
+        split = dataset.train_test_split(test_size=test_size, seed=seed)
+        
+        return split["train"], split["test"]
